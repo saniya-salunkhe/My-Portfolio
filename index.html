@@ -1,130 +1,764 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Portfolio</title>
-        <link rel="stylesheet" href="portfolio.css">
-        <link rel="stylesheet" href="bootstrap.min.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    </head>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Saniya Salunkhe — Full Stack Developer. Final-year Computer Science student building real-time web platforms and AI-driven applications." />
+<meta name="author" content="Saniya Salunkhe" />
+<title>Saniya Salunkhe · Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070711;
+    --bg-2:#0c0c1a;
+    --text:#ececf5;
+    --muted:#9b9bb8;
+    --accent:#8b5cf6;
+    --accent-2:#22d3ee;
+    --accent-3:#f472b6;
+    --card-bg:rgba(255,255,255,0.045);
+    --card-border:rgba(255,255,255,0.09);
+    --glass-blur:18px;
+    --maxw:1120px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.65;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  ::selection{background:rgba(139,92,246,.35);color:#fff}
 
-    <body style="background-image: url('https://e0.pxfuel.com/wallpapers/530/327/desktop-wallpaper-portfolio-background-thumbnail.jpg'); background-repeat: no-repeat; background-size: cover;">
+  /* ambient orbs */
+  .orb{position:fixed;border-radius:50%;filter:blur(120px);opacity:.4;z-index:0;pointer-events:none}
+  .orb-1{width:540px;height:540px;background:var(--accent);top:-200px;left:-140px;opacity:.42}
+  .orb-2{width:480px;height:480px;background:var(--accent-2);top:32%;right:-180px;opacity:.24}
+  .orb-3{width:400px;height:400px;background:var(--accent-3);bottom:-180px;left:28%;opacity:.18}
 
-        <div class="main">
-            <header>
-                <div class="startHead">
-                    <p style="margin-right: 50%;"><b>SANIYA</b></p>
-                    <p><a href="#Introduction" id="menu">Home</a></p>
-                    <p><a href="#about" id="menu">About</a></p>
-                    <p><a href="#skills" id="menu">Skills</a></p>
-                    <p><a href="#Achievement" id="menu">Achievement</a></p>
-                    <p><a href="#projects" id="menu">Projects</a></p>
-                    <p><a href="#contact" id="menu">Contact</a></p>
-                </div>
-            </header>
+  .glass{
+    background:var(--card-bg);
+    backdrop-filter:blur(var(--glass-blur));
+    -webkit-backdrop-filter:blur(var(--glass-blur));
+    border:1px solid var(--card-border);
+    border-radius:22px;
+  }
 
-            <div class="container">
-                <div class="row" id="Introduction">
-                    <div class="col-sm-1"></div>
-                    <div class="col-sm-6"> 
-                        <p id="firstName"><b>Saniya</b></p><br>
-                        <p id="lastName"><b>Salunkhe</b></p><br>
-                        <p id="Profession"><b>B.Tech(CSE)</b></p>
+  /* ============ NAV ============ */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:16px max(5vw,22px);
+    transition:background .3s,border-color .3s,padding .3s;
+    border-bottom:1px solid transparent;
+  }
+  nav.scrolled{
+    background:rgba(7,7,17,.72);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--card-border);
+    padding-top:12px;padding-bottom:12px;
+  }
+  nav .brand{font-family:'Sora';font-weight:600;letter-spacing:-.02em;font-size:1.08rem}
+  nav .brand span{color:var(--accent)}
+  nav ul{display:flex;gap:26px;list-style:none;align-items:center}
+  nav ul a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500;transition:color .25s}
+  nav ul a:hover{color:var(--text)}
+  .nav-right{display:flex;align-items:center;gap:12px}
+  .cta-btn{
+    font-family:'Inter';font-size:.85rem;font-weight:600;
+    color:#0b0b18;background:var(--text);
+    padding:9px 18px;border-radius:100px;text-decoration:none;
+    transition:transform .2s,background .2s;white-space:nowrap;
+  }
+  .cta-btn:hover{transform:translateY(-2px);background:#fff}
+  .menu-btn{display:none;background:none;border:none;color:var(--text);cursor:pointer;padding:4px}
 
-                        <a href="https://www.linkedin.com/in/saniya-salunkhe-4182b8354/" class="fa fa-linkedin" style="text-decoration: none; color: rgb(228, 228, 226); margin-right: 5%;"></a>
-                        <a href="https://github.com/saniya-salunkhe" class="fa fa-github" style="text-decoration: none; color: rgb(228, 228, 226); margin-right: 5%;"></a>
-                        <a href="Saniya Salunkhe (Resume).pdf" class="fa fa-file-pdf-o" style="text-decoration: none; color: rgb(228, 228, 226);"> Resume</a><br><br>
-                    </div>
-                    <div class="col-sm-5" id="intro"><img src="Profile photo.jpg" id="Pimage" alt="my photo" height="300px" width="400px"></div>
-                </div>
-            </div>
+  main{position:relative;z-index:1}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 max(5vw,22px)}
 
-            <center>
-            <div class="container" id="about">
-                <div class="row">
-                    <div class="col-sm-3" id="aboutT">
-                        <b><i>About</i></b>
-                    </div>
-                    <div class="col-sm-9" id="aboutData">
-                        <br><p>I'm Saniya Salunkhe, a passionate and curious 3rd-year Computer Science Engineering student at D Y Patil School of Engineering & Management, Kolhapur.<br><br>
+  /* ============ HERO ============ */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:80px;padding-bottom:60px}
+  .hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:48px;align-items:center}
+  .tag{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono';font-size:.76rem;color:var(--accent-2);
+    padding:7px 14px;border-radius:100px;width:fit-content;
+    background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.2);
+    margin-bottom:26px;
+  }
+  .tag .pulse{width:7px;height:7px;border-radius:50%;background:var(--accent-2);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,211,238,.6)}70%{box-shadow:0 0 0 10px rgba(34,211,238,0)}100%{box-shadow:0 0 0 0 rgba(34,211,238,0)}}
+  .hero h1{
+    font-family:'Sora';font-weight:700;
+    font-size:clamp(2.6rem,6.4vw,4.6rem);
+    line-height:1.03;letter-spacing:-.03em;
+    background:linear-gradient(135deg,#fff 0%,#c4b5fd 46%,#67e8f9 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .hero .role{font-family:'Sora';font-weight:400;font-size:clamp(1.05rem,2.4vw,1.4rem);color:var(--muted);margin-top:16px}
+  .hero .role b{color:var(--text);font-weight:500}
+  .hero .bio{max-width:560px;color:var(--muted);margin-top:20px;font-size:1rem}
+  .hero .actions{display:flex;gap:13px;margin-top:32px;flex-wrap:wrap}
+  .btn-primary{
+    font-family:'Inter';font-weight:600;font-size:.92rem;
+    color:#0b0b18;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    padding:13px 25px;border-radius:100px;text-decoration:none;
+    transition:transform .2s,box-shadow .2s;
+    box-shadow:0 10px 30px -8px rgba(139,92,246,.55);display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 40px -8px rgba(139,92,246,.72)}
+  .btn-ghost{
+    font-family:'Inter';font-weight:500;font-size:.92rem;
+    color:var(--text);background:var(--card-bg);border:1px solid var(--card-border);
+    padding:13px 25px;border-radius:100px;text-decoration:none;
+    backdrop-filter:blur(10px);transition:border-color .2s,transform .2s;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-ghost:hover{border-color:rgba(255,255,255,.32);transform:translateY(-3px)}
+  .btn-ghost svg,.btn-primary svg{width:17px;height:17px}
 
-                        I enjoy building clean, user-friendly web interfaces and exploring modern frontend technologies. As a frontend developer, I have experience working with HTML, CSS, JavaScript and love transforming ideas into real-world web experiences.<br><br>
+  .avatar-wrap{display:flex;justify-content:center;position:relative}
+  .avatar{
+    width:clamp(200px,22vw,280px);aspect-ratio:1;border-radius:32px;overflow:hidden;position:relative;
+    border:1px solid var(--card-border);
+    background:linear-gradient(135deg,rgba(139,92,246,.25),rgba(34,211,238,.2));
+    box-shadow:0 30px 70px -30px rgba(139,92,246,.6);
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .avatar .fallback{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:'Sora';font-weight:700;font-size:4rem;color:rgba(255,255,255,.85);
+    letter-spacing:-.03em;
+  }
+  .avatar::after{content:'';position:absolute;inset:0;border-radius:32px;box-shadow:inset 0 0 60px rgba(0,0,0,.25)}
 
-                        I’m an active member of the Google Developer Student Clubs (GDSC) Coding Team, where I collaborate on real-time projects, hackathons, and tech events that help me grow both technically and creatively.<br><br>
+  .scroll-hint{font-family:'JetBrains Mono';font-size:.7rem;color:var(--muted);letter-spacing:.14em;margin-top:54px}
+  .scroll-hint::after{content:'';display:inline-block;width:1px;height:26px;background:linear-gradient(var(--accent-2),transparent);margin-left:8px;vertical-align:middle;animation:scrollLine 2s ease-in-out infinite}
+  @keyframes scrollLine{0%,100%{height:12px;opacity:.4}50%{height:26px;opacity:1}}
 
-                        Currently, I’m focused on enhancing my skills in Software Development, while also exploring areas like Data Structures, Algorithms, and more. I’m a quick learner, a team player, and always ready to dive into new challenges.</p>
-                    </div>
-                    
-                </div>
-            </div>
-            </center>
+  /* ============ STATS ============ */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+  .stat{padding:22px 20px;text-align:center}
+  .stat .num{font-family:'Sora';font-weight:700;font-size:1.9rem;letter-spacing:-.02em;background:linear-gradient(135deg,#fff,var(--accent-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .stat .lbl{font-size:.78rem;color:var(--muted);margin-top:2px}
 
-            <div class="container" id="skills">
-                <div class="row">
-                    <div class="col-sm-3" id="skillsT">
-                        <b><i>Skills</i></b>
-                    </div>
-                    <div class="col-sm-6" id="skillsData">
-                        <ul>
-                            <br><li> Programming Languages </li><br>
-                            <li> Teamwork </li><br>
-                            <li>Time Management</li><br>
-                            <li>Problem Solving</li><br>
-                            <li>Creativity</li><br>
-                            <li>Collaboration</li><br>
-                        </ul>
-                    </div>
-                    <div class="col-sm-3"></div>
-                </div>
-            </div>
+  /* ============ SECTION ============ */
+  section{padding:100px 0}
+  .sec-head{margin-bottom:50px;max-width:640px}
+  .sec-head .num{font-family:'JetBrains Mono';font-size:.8rem;color:var(--accent);letter-spacing:.16em}
+  .sec-head h2{font-family:'Sora';font-weight:600;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:-.02em;margin-top:8px}
+  .sec-head p{color:var(--muted);margin-top:12px}
 
-            <div class="container" id="Achievement">
-                <div class="row">
-                    <div class="col-sm-6" id="AchievementT">
-                        <b><i>Achievement</i></b>
-                    </div>
-                    <div class="col-sm-5" id="AchievementData">
-                       <br><p>I along with my teammate Sanika Mane , secured 2nd Place 🥈 in the Web Development Hackathon 2025, organized at DYPSEMKolhapur and proudly sponsored by Walstar Technologies Pvt. Ltd.</p><br>
+  /* ============ ABOUT ============ */
+  .about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:start}
+  .about-text p{color:var(--muted);margin-bottom:16px}
+  .about-text p strong{color:var(--text);font-weight:600}
+  .facts{padding:28px;display:flex;flex-direction:column;gap:16px}
+  .fact{display:flex;gap:13px;align-items:flex-start;font-size:.9rem}
+  .fact .ic{color:var(--accent);flex-shrink:0;margin-top:2px}
+  .fact .ic svg{width:18px;height:18px;display:block}
+  .fact b{color:var(--text);font-weight:600}
+  .fact span{color:var(--muted)}
 
-                       <a href="https://saniya-salunkhe.github.io/Wastar-WebHackathon/" style="text-decoration: none; color: rgb(228, 228, 226);">WebHackathon Project</a><br><br><br>
-                    </div>
-                    <div class="col-sm-1"></div>
-                </div>
-            </div>
+  /* ============ SKILLS ============ */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .skill-card{padding:26px}
+  .skill-card h3{font-family:'Sora';font-size:1.02rem;margin-bottom:16px;display:flex;align-items:center;gap:9px}
+  .skill-card h3 .ic{width:18px;height:18px;color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    font-family:'JetBrains Mono';font-size:.76rem;color:var(--muted);
+    padding:6px 12px;border-radius:9px;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+    transition:color .2s,border-color .2s,background .2s;
+  }
+  .skill-card:hover .chip{color:#d7d7ea}
+  .chip:hover{color:#fff;border-color:rgba(139,92,246,.4);background:rgba(139,92,246,.1)}
 
-            <div class="container" id="projects">
-                <div class="row">
-                    <div class="col-sm-5" id="projectsT">
-                        <b><i>Project's</i></b>
-                    </div>
-                    <div class="col-sm-4" id="projectsData">
-                        <ul>
-                            <br><li> Links </li>
-                        </ul>
-                        <br><a href="https://saniya-salunkhe.github.io/Kolhaur-City/" style="text-decoration: none; color: rgb(228, 228, 226);">Kolhapur City</a><br><br><br>
-                    </div>
-                    <div class="col-sm-3"></div>
-                </div>
-            </div>
-            
-            <div class="contact" id="contact">
-                <ul style="margin-left: 4%;">
-                    <p style="color: rgb(244, 228, 49);">Connect With Me</p>
-                    <a href="https://www.linkedin.com/in/saniya-salunkhe-4182b8354/" class="fa fa-linkedin" style="text-decoration: none; color: rgb(228, 228, 226);"> </a><br><br>
-                    <a href="#" class="fa fa-instagram" style="text-decoration: none; color: rgb(228, 228, 226);"> </a>
-                </ul>
-    
-                <ul style="margin-left: 10%;">
-                    <p style="color: rgb(244, 228, 49);">Contact With Me</p>
-                    <a href="salunkhesaniya74@gmail.com" style="text-decoration: none; color:rgb(228, 228, 226) ;">Email : salunkhesaniya74@gmail.com</a><br><br>
-                    <a style="color: rgb(228, 228, 226);">Contact No : +91 9970912404</a>
-                </ul>
-            </div>
+  /* ============ EXPERIENCE ============ */
+  .timeline{position:relative;padding-left:30px}
+  .timeline::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2),transparent)}
+  .tl-item{position:relative;padding:0 0 34px 0}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{content:'';position:absolute;left:-30px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 0 4px rgba(139,92,246,.12)}
+  .tl-item h3{font-family:'Sora';font-size:1.08rem;font-weight:600}
+  .tl-item .meta{font-family:'JetBrains Mono';font-size:.78rem;color:var(--accent-2);margin:3px 0 8px}
+  .tl-item p{color:var(--muted);font-size:.92rem}
+  .tl-item ul{color:var(--muted);font-size:.9rem;margin-top:8px;padding-left:18px}
+  .tl-item ul li{margin-bottom:4px}
 
-            <footer>
-                <center>© 2025 Portfolio</center>
-            </footer>
+  /* ============ PROJECTS ============ */
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px}
+  .project-card{
+    padding:28px;display:flex;flex-direction:column;position:relative;overflow:hidden;
+    transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s;
+  }
+  .project-card::before{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(139,92,246,.15),transparent 42%);
+    opacity:0;transition:opacity .35s;
+  }
+  .project-card:hover{transform:translateY(-6px);border-color:rgba(139,92,246,.36);background:rgba(139,92,246,.05)}
+  .project-card:hover::before{opacity:1}
+  .project-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+  .folder{width:30px;height:30px;color:var(--accent)}
+  .plinks{display:flex;gap:12px}
+  .plinks a{color:var(--muted);transition:color .2s,transform .2s;display:flex}
+  .plinks a:hover{color:var(--text);transform:translateY(-2px)}
+  .plinks svg{width:20px;height:20px}
+  .project-card h3{font-family:'Sora';font-size:1.14rem;font-weight:600;letter-spacing:-.01em;margin-bottom:9px}
+  .project-card .sub{font-size:.8rem;color:var(--accent-2);font-family:'JetBrains Mono';margin-bottom:10px}
+  .project-card p.desc{font-size:.9rem;color:var(--muted);flex-grow:1;margin-bottom:16px}
+  .project-card ul.feat{list-style:none;margin-bottom:18px}
+  .project-card ul.feat li{font-size:.85rem;color:var(--muted);padding-left:16px;position:relative;margin-bottom:5px}
+  .project-card ul.feat li::before{content:'';position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .tech{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+  .tech span{font-family:'JetBrains Mono';font-size:.72rem;color:var(--accent-2);background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.18);padding:4px 9px;border-radius:7px}
+
+  /* ============ CERTIFICATES ============ */
+  .cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+  .cert-card{padding:0;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
+  .cert-card:hover{transform:translateY(-5px);border-color:rgba(34,211,238,.35)}
+  .cert-thumb{
+    aspect-ratio:16/10;width:100%;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(34,211,238,.16));
+    display:flex;align-items:center;justify-content:center;
+  }
+  .cert-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .cert-thumb .ph{display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.7)}
+  .cert-thumb .ph svg{width:34px;height:34px}
+  .cert-thumb .ph span{font-family:'JetBrains Mono';font-size:.68rem;letter-spacing:.08em}
+  .cert-body{padding:18px 20px}
+  .cert-body h3{font-family:'Sora';font-size:.98rem;font-weight:600;line-height:1.35}
+  .cert-body .issuer{font-size:.8rem;color:var(--accent-2);margin-top:4px;font-family:'JetBrains Mono'}
+  .cert-body a.view{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:.8rem;color:var(--muted);text-decoration:none;transition:color .2s}
+  .cert-body a.view:hover{color:var(--text)}
+  .cert-body a.view svg{width:14px;height:14px}
+
+  /* ============ ACHIEVEMENTS ============ */
+  .ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .ach-card{padding:26px;position:relative}
+  .ach-card .badge{
+    font-family:'JetBrains Mono';font-size:.7rem;letter-spacing:.1em;
+    color:var(--accent-3);background:rgba(244,114,182,.08);
+    border:1px solid rgba(244,114,182,.22);padding:4px 10px;border-radius:100px;
+    display:inline-block;margin-bottom:13px;
+  }
+  .ach-card h3{font-family:'Sora';font-size:1.04rem;font-weight:600;margin-bottom:7px}
+  .ach-card p{color:var(--muted);font-size:.9rem}
+
+  /* ============ CONTACT ============ */
+  .contact{text-align:center;padding:110px 0 80px}
+  .contact h2{font-family:'Sora';font-weight:600;font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.02em}
+  .contact h2 span{background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .contact p{color:var(--muted);margin:14px auto 30px;max-width:500px}
+  .socials{display:flex;gap:13px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+  .social{
+    display:flex;align-items:center;gap:9px;color:var(--text);text-decoration:none;
+    font-size:.9rem;font-weight:500;padding:11px 20px;border-radius:100px;
+    background:var(--card-bg);border:1px solid var(--card-border);
+    backdrop-filter:blur(10px);transition:border-color .2s,transform .2s;
+  }
+  .social:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.32)}
+  .social svg{width:18px;height:18px}
+
+  footer{text-align:center;padding:40px 0 50px;color:var(--muted);font-size:.82rem;border-top:1px solid rgba(255,255,255,.05)}
+  footer .heart{color:var(--accent-3)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .avatar-wrap{order:-1}
+    .avatar{width:200px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .about-grid{grid-template-columns:1fr}
+    nav ul{display:none}
+    .menu-btn{display:block}
+    nav.open ul{
+      display:flex;flex-direction:column;position:absolute;top:64px;right:max(5vw,22px);
+      background:rgba(12,12,26,.95);backdrop-filter:blur(20px);padding:20px 26px;
+      border-radius:16px;border:1px solid var(--card-border);gap:16px;align-items:flex-start;
+    }
+  }
+  @media (max-width:520px){
+    section{padding:74px 0}
+    .stats{grid-template-columns:repeat(2,1fr);gap:12px}
+    .hero{padding-top:96px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <nav id="nav">
+    <div class="brand">Saniya<span>.</span></div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="cta-btn" href="Saniya%20Salunkhe%20Resume%20(2026).pdf" target="_blank" rel="noopener">Resume</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero wrap" id="home">
+      <div class="hero-grid">
+        <div>
+          <div class="tag"><span class="pulse"></span>Open to internships &amp; full-time roles</div>
+          <h1>Saniya Salunkhe</h1>
+          <p class="role">Full Stack <b>Developer</b> &amp; Final-Year CSE Student</p>
+          <p class="bio">I build real, working products — from a real-time collaborative coding platform to an AI-powered cyber-fraud detection Android app. Comfortable across Java, React.js, Node.js, FastAPI and the cloud.</p>
+          <div class="actions">
+            <a class="btn-primary" href="#projects">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+              View Projects
+            </a>
+            <a class="btn-ghost" href="https://github.com/saniya-salunkhe" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              GitHub
+            </a>
+          </div>
+          <div class="scroll-hint">SCROLL</div>
         </div>
-    </body>
+        <div class="avatar-wrap">
+          <div class="avatar">
+            <div class="fallback">SS</div>
+            <img src="Profile%20photo.jpg" alt="Saniya Salunkhe" onerror="this.style.display='none'">
+          </div>
+        </div>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat glass"><div class="num">8.58</div><div class="lbl">CGPA</div></div>
+        <div class="stat glass"><div class="num">2nd</div><div class="lbl">Web Dev Hackathon 2025</div></div>
+        <div class="stat glass"><div class="num">10+</div><div class="lbl">Projects Built</div></div>
+        <div class="stat glass"><div class="num">5+</div><div class="lbl">Certifications</div></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="wrap" id="about">
+      <div class="sec-head reveal">
+        <div class="num">01 / ABOUT</div>
+        <h2>Turning ideas into working software</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>I'm a <strong>final-year Computer Science &amp; Engineering student</strong> at D. Y. Patil School of Engineering &amp; Management, Kolhapur (B.Tech, expected 2027), maintaining a <strong>CGPA of 8.58</strong>.</p>
+          <p>I enjoy the whole journey of building software — designing clean REST APIs, wiring up real-time features with WebSockets, integrating AI models, and crafting responsive interfaces. My favourite projects sit at the intersection of solid backend engineering and thoughtful UX.</p>
+          <p>Beyond code, I bring leadership and problem-solving to a team — I've represented my college at national hackathons like the <strong>Smart India Hackathon</strong> and <strong>Google Girls Hackathon</strong>, and I'm an active member of the GDSC coding community. I'm a quick learner, a team player, and always ready to dive into new challenges.</p>
+          <p>Currently open to <strong>internships and Software Engineer / Full Stack Developer roles</strong>.</p>
+        </div>
+        <div class="facts glass reveal">
+          <div class="fact">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><b>Location</b><br><span>Kolhapur, Maharashtra, India</span></div>
+          </div>
+          <div class="fact">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg></span>
+            <div><b>Education</b><br><span>B.Tech CSE — D.Y. Patil School of Engg &amp; Mgmt</span></div>
+          </div>
+          <div class="fact">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
+            <div><b>Experience</b><br><span>AI Cloud Engineer Intern — AWS Academy / EduSkills</span></div>
+          </div>
+          <div class="fact">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg></span>
+            <div><b>Achievement</b><br><span>2nd Place — Web Dev Hackathon 2025</span></div>
+          </div>
+          <div class="fact">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 8 8 5 8-5"/></svg></span>
+            <div><b>Email</b><br><span>salunkhesaniya74@gmail.com</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="wrap" id="skills">
+      <div class="sec-head reveal">
+        <div class="num">02 / SKILLS</div>
+        <h2>Skills &amp; toolbox</h2>
+        <p>The languages, frameworks and tools I use to build and ship software.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card glass reveal">
+          <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6-6-6M12 19h8"/></svg>Programming Languages</h3>
+          <div class="chips"><span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">C</span></div>
+        </div>
+        <div class="skill-card glass reveal">
+          <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>Frameworks &amp; Libraries</h3>
+          <div class="chips"><span class="chip">React.js</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">FastAPI</span><span class="chip">HTML &amp; CSS</span></div>
+        </div>
+        <div class="skill-card glass reveal">
+          <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>Databases</h3>
+          <div class="chips"><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">SQLite</span></div>
+        </div>
+        <div class="skill-card glass reveal">
+          <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>Cloud &amp; DevOps</h3>
+          <div class="chips"><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">AWS (Basic)</span><span class="chip">Render</span><span class="chip">MongoDB Atlas</span></div>
+        </div>
+        <div class="skill-card glass reveal">
+          <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Tools &amp; Platforms</h3>
+          <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">REST APIs</span><span class="chip">WebSocket</span></div>
+        </div>
+        <div class="skill-card glass reveal">
+          <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Soft Skills</h3>
+          <div class="chips"><span class="chip">Problem Solving</span><span class="chip">Team Collaboration</span><span class="chip">Adaptability</span><span class="chip">Time Management</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="wrap" id="experience">
+      <div class="sec-head reveal">
+        <div class="num">03 / EXPERIENCE</div>
+        <h2>Where I've worked &amp; competed</h2>
+      </div>
+      <div class="timeline reveal">
+        <div class="tl-item">
+          <h3>AI-Powered Cloud Engineer — Virtual Intern</h3>
+          <div class="meta">AWS Academy · EduSkills &nbsp;|&nbsp; Apr – Jun 2025</div>
+          <p>Completed a structured virtual internship covering the foundations of cloud computing and AWS.</p>
+          <ul>
+            <li>Learned core AWS services, security, serverless architecture and generative AI.</li>
+            <li>Completed the internship and earned the AWS Cloud Engineer certification.</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <h3>Web Development Intern — Virtual</h3>
+          <div class="meta">EduSkills Academy · AICTE &nbsp;|&nbsp; Apr – Jun 2025</div>
+          <p>10-week full-stack web development internship across frontend, backend and databases.</p>
+          <ul>
+            <li>Built foundations in HTML, CSS, JavaScript, Node.js and database design.</li>
+            <li>Cleared the final assessment and earned the internship certificate.</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <h3>Smart India Hackathon 2025 — Team Participant</h3>
+          <div class="meta">National Hackathon &nbsp;|&nbsp; 2025</div>
+          <p>Built an AI-powered public health chatbot for disease awareness and assistance.</p>
+          <ul>
+            <li>Instant AI Q&amp;A, symptom checker and a SQLite-backed knowledge base.</li>
+            <li>Secure, privacy-first design with user query tracking.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="wrap" id="projects">
+      <div class="sec-head reveal">
+        <div class="num">04 / PROJECTS</div>
+        <h2>Featured projects</h2>
+        <p>A selection of things I've designed, built and shipped.</p>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card glass reveal">
+          <div class="project-top">
+            <svg class="folder" viewBox="0 0 16 16" fill="currentColor"><path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5L6 1.75A1.75 1.75 0 0 0 4.75 1H1.75z"/></svg>
+            <div class="plinks">
+              <a href="https://github.com/saniya-salunkhe/collabCode" target="_blank" rel="noopener" aria-label="CollabCode source"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+            </div>
+          </div>
+          <h3>CollabCode</h3>
+          <div class="sub">Real-Time Collaborative Coding Platform</div>
+          <p class="desc">A full-stack platform for real-time, room-based code collaboration with secure auth and in-browser multi-language execution — a lightweight shared IDE for pair programming.</p>
+          <ul class="feat">
+            <li>JWT-secured auth and room-based sessions</li>
+            <li>Live editor sync via Socket.IO + Monaco Editor</li>
+            <li>Multi-language execution through the Judge0 API</li>
+            <li>Chat, peer help requests and notifications</li>
+          </ul>
+          <div class="tech"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Socket.IO</span><span>Judge0</span></div>
+        </article>
+
+        <article class="project-card glass reveal">
+          <div class="project-top">
+            <svg class="folder" viewBox="0 0 16 16" fill="currentColor"><path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5L6 1.75A1.75 1.75 0 0 0 4.75 1H1.75z"/></svg>
+            <div class="plinks">
+              <a href="https://github.com/saniya-salunkhe" target="_blank" rel="noopener" aria-label="GitHub profile"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+            </div>
+          </div>
+          <h3>AI Cyber-Fraud Detection App</h3>
+          <div class="sub">Multimodal Android Application</div>
+          <p class="desc">An AI-powered Android app that detects cyber fraud across messages, emails, URLs, screenshots and QR codes using machine learning and rule-based detection.</p>
+          <ul class="feat">
+            <li>Fine-tuned XLM-RoBERTa + XGBoost + OCR pipeline</li>
+            <li>Kotlin Jetpack Compose frontend, FastAPI backend</li>
+            <li>Risk scores, fraud classification &amp; explainable warnings</li>
+            <li>Real-time warning system for users</li>
+          </ul>
+          <div class="tech"><span>Python</span><span>FastAPI</span><span>Kotlin</span><span>Jetpack Compose</span><span>XLM-RoBERTa</span><span>XGBoost</span></div>
+        </article>
+
+        <article class="project-card glass reveal">
+          <div class="project-top">
+            <svg class="folder" viewBox="0 0 16 16" fill="currentColor"><path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5L6 1.75A1.75 1.75 0 0 0 4.75 1H1.75z"/></svg>
+            <div class="plinks">
+              <a href="https://github.com/saniya-salunkhe/Health-ChatBot-Project" target="_blank" rel="noopener" aria-label="AI Health Chatbot source"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+            </div>
+          </div>
+          <h3>AI Health Chatbot</h3>
+          <div class="sub">Disease Awareness Assistant · SIH 2025</div>
+          <p class="desc">An AI-driven chatbot that answers disease-related queries and pushes health awareness via SMS — built to make reliable healthcare information more accessible.</p>
+          <ul class="feat">
+            <li>Node.js / Express backend with REST APIs</li>
+            <li>Gemini API for context-aware AI responses</li>
+            <li>Twilio integration for SMS notifications</li>
+            <li>Excel-to-SQLite data pipeline</li>
+          </ul>
+          <div class="tech"><span>Node.js</span><span>Express</span><span>SQLite</span><span>Gemini API</span><span>Twilio</span></div>
+        </article>
+
+        <article class="project-card glass reveal">
+          <div class="project-top">
+            <svg class="folder" viewBox="0 0 16 16" fill="currentColor"><path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5L6 1.75A1.75 1.75 0 0 0 4.75 1H1.75z"/></svg>
+            <div class="plinks">
+              <a href="https://github.com/saniya-salunkhe/Wastar-WebHackathon" target="_blank" rel="noopener" aria-label="WebHackathon project"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+            </div>
+          </div>
+          <h3>WebHackathon — 2nd Place</h3>
+          <div class="sub">Award-winning Web Solution</div>
+          <p class="desc">The web solution that won 2nd place at the Web Development Hackathon 2025, organized at DYPSEM and sponsored by Walstar Technologies.</p>
+          <ul class="feat">
+            <li>Built end-to-end within the hackathon time limit</li>
+            <li>Team collaboration with Sanika Mane</li>
+            <li>Awarded certificate and cash prize</li>
+          </ul>
+          <div class="tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section class="wrap" id="certificates">
+      <div class="sec-head reveal">
+        <div class="num">05 / CERTIFICATES</div>
+        <h2>Certifications &amp; credentials</h2>
+        <p>Click any certificate to open the full credential.</p>
+      </div>
+      <div class="cert-grid">
+        <!-- Certificate images: drop files into assets/certificates/ and set the src + href below -->
+        <article class="cert-card glass reveal" data-cert="web-dev-ibm">
+          <div class="cert-thumb">
+            <div class="ph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="m4 8 8 5 8-5"/></svg>
+              <span>ADD CERTIFICATE IMAGE</span>
+            </div>
+            <img alt="Web Development Fundamentals certificate" style="display:none">
+          </div>
+          <div class="cert-body">
+            <h3>Web Development Fundamentals</h3>
+            <div class="issuer">IBM SkillsBuild</div>
+            <a class="view" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg>View credential</a>
+          </div>
+        </article>
+
+        <article class="cert-card glass reveal" data-cert="java-oracle">
+          <div class="cert-thumb">
+            <div class="ph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="m4 8 8 5 8-5"/></svg>
+              <span>ADD CERTIFICATE IMAGE</span>
+            </div>
+            <img alt="Java Foundations certificate" style="display:none">
+          </div>
+          <div class="cert-body">
+            <h3>Java Foundations Badge</h3>
+            <div class="issuer">Oracle</div>
+            <a class="view" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg>View credential</a>
+          </div>
+        </article>
+
+        <article class="cert-card glass reveal" data-cert="dbms-nptel">
+          <div class="cert-thumb">
+            <div class="ph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="m4 8 8 5 8-5"/></svg>
+              <span>ADD CERTIFICATE IMAGE</span>
+            </div>
+            <img alt="Database Management System certificate" style="display:none">
+          </div>
+          <div class="cert-body">
+            <h3>Database Management System</h3>
+            <div class="issuer">NPTEL</div>
+            <a class="view" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg>View credential</a>
+          </div>
+        </article>
+
+        <article class="cert-card glass reveal" data-cert="react-scalar">
+          <div class="cert-thumb">
+            <div class="ph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="m4 8 8 5 8-5"/></svg>
+              <span>ADD CERTIFICATE IMAGE</span>
+            </div>
+            <img alt="React JS certificate" style="display:none">
+          </div>
+          <div class="cert-body">
+            <h3>React JS Course</h3>
+            <div class="issuer">Scalar</div>
+            <a class="view" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg>View credential</a>
+          </div>
+        </article>
+
+        <article class="cert-card glass reveal" data-cert="ai-claude">
+          <div class="cert-thumb">
+            <div class="ph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="m4 8 8 5 8-5"/></svg>
+              <span>ADD CERTIFICATE IMAGE</span>
+            </div>
+            <img alt="AI Tools and Claude Workshop certificate" style="display:none">
+          </div>
+          <div class="cert-body">
+            <h3>AI Tools &amp; Claude Workshop</h3>
+            <div class="issuer">be10X</div>
+            <a class="view" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg>View credential</a>
+          </div>
+        </article>
+
+        <article class="cert-card glass reveal" data-cert="aws-cloud">
+          <div class="cert-thumb">
+            <div class="ph">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="m4 8 8 5 8-5"/></svg>
+              <span>ADD CERTIFICATE IMAGE</span>
+            </div>
+            <img alt="AWS Cloud Engineer certificate" style="display:none">
+          </div>
+          <div class="cert-body">
+            <h3>AWS Cloud Engineer</h3>
+            <div class="issuer">AWS Academy · EduSkills</div>
+            <a class="view" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg>View credential</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section class="wrap" id="achievements">
+      <div class="sec-head reveal">
+        <div class="num">06 / ACHIEVEMENTS</div>
+        <h2>Highlights &amp; education</h2>
+      </div>
+      <div class="ach-grid">
+        <div class="ach-card glass reveal">
+          <span class="badge">2ND PLACE</span>
+          <h3>Web Development Hackathon 2025</h3>
+          <p>2nd place at DYPSEM, sponsored by Walstar Technologies Pvt. Ltd. — with teammate Sanika Mane.</p>
+        </div>
+        <div class="ach-card glass reveal">
+          <span class="badge">ELITE</span>
+          <h3>NPTEL — Object Oriented Programming</h3>
+          <p>Earned Elite certification in Fundamentals of Object Oriented Programming.</p>
+        </div>
+        <div class="ach-card glass reveal">
+          <span class="badge">EDUCATION</span>
+          <h3>B.Tech — Computer Science &amp; Engineering</h3>
+          <p>D. Y. Patil School of Engineering &amp; Management, Kolhapur · CGPA 8.58 · Expected 2027.</p>
+        </div>
+        <div class="ach-card glass reveal">
+          <span class="badge">EDUCATION</span>
+          <h3>XII (HSC) — Science</h3>
+          <p>Kamala College, Kolhapur · 75% · 2023.</p>
+        </div>
+        <div class="ach-card glass reveal">
+          <span class="badge">EDUCATION</span>
+          <h3>X (SSC)</h3>
+          <p>Shri Hanuman Vidyalaya, Satara · 95% · 2021.</p>
+        </div>
+        <div class="ach-card glass reveal">
+          <span class="badge">COMMUNITY</span>
+          <h3>GDSC Coding Team</h3>
+          <p>Active member of the Google Developer Student Clubs coding community.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact wrap" id="contact">
+      <div class="reveal">
+        <h2>Let's build something <span>great</span> together.</h2>
+        <p>I'm actively looking for Software Engineer / Full Stack Developer opportunities. If you think I'd be a good fit — or just want to talk tech — my inbox is always open.</p>
+        <a class="btn-primary" href="mailto:salunkhesaniya74@gmail.com" style="display:inline-flex">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 8 8 5 8-5"/></svg>
+          Say hello
+        </a>
+        <div class="socials">
+          <a class="social" href="https://github.com/saniya-salunkhe" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            GitHub
+          </a>
+          <a class="social" href="https://www.linkedin.com/in/saniya-salunkhe-4182b8354/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+            LinkedIn
+          </a>
+          <a class="social" href="mailto:salunkhesaniya74@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 8 8 5 8-5"/></svg>
+            Email
+          </a>
+          <a class="social" href="tel:+919970912404">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +91 99709 12404
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Saniya Salunkhe · Crafted with <span class="heart">♥</span> and clean code</p>
+  </footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // nav scrolled state
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, {passive:true});
+
+  // mobile menu
+  document.getElementById('menuBtn').addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('ul a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // spotlight follow on project cards
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+</script>
+</body>
 </html>
